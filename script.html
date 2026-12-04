@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let name="manasa";
+        let age=20;
+        let marks=90;
+        let student={
+            name:name,
+            age:age,
+            marks:marks
+        }
+        function calres(marks){
+            if(marks>40){
+                return "pass";
+            }
+            else{
+                return "fail";
+            }
+        }
+        function dispaly(student){
+            console.log("student details:");
+            console.log("student name:", student.name);
+            console.log("student age:",student.age);
+            console.log("student result:",calres(student.marks))
+        }
+        dispaly(student);
+    </script>
+</body>
+</html>

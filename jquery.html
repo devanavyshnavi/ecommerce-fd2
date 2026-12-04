@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <h2>Registration Form</h2>
+    <form action="" id="myform">
+    <div>
+        <input type="text"  id="name" placeholder="enter name"><br><br>
+        <span class="error" id="nameerror"></span>
+    </div>
+    <div>
+        <input type="text" name="" id="number" placeholder="enter num"><br><br>
+        <span class="error" id="numbererror"></span>
+    </div>
+    <div>
+        <input type="text" id="email" placeholder="enter email:"><br><br>
+        <span class="error" id="emailerror"></span>
+    </div>
+    <div>
+        <input type="text" name="" id="phone" placeholder="enter phone"><br><br>
+        <span class="error" id="phoneerror"></span>
+    </div>
+    <div>
+        <input type="text" name="" id="password" placeholder="enter password"><br><br>
+        <span class="error" id="passworderror"></span>
+    </div>
+    <button type="submit">submit</button>
+    </form>
+</body>
+<script>
+    $("#myform").submit(function(event){
+        event.preventDefault()
+        $("#success").text("");
+        $("#error").text("");
+        let name=$("#name").val();
+        let number=$("#number").val();
+        let email=$("#email").val();
+        let password=$("#password").val();
+        let valid=true;
+
+        if(name==""){
+            $("#nameerror").text("name is required");
+            valid=false;
+        }
+        if(password.length<6){
+            $("#passworderror").text("password should be greatr than 6 characters");
+            valid=false;
+        }
+        if(!/^[0-9]{10}$/.test(number)){
+            $("#phoneerror").text("enter valid number");
+            valid=false;
+        }
+        if(!email.match(/^[^\s@]+@[^\s@]+$\.[^\s@]+$/)){
+            $("#emailerror").text("email false")
+            valid=false;
+        }
+        if(valid){
+            $("#success").text("form submitted successfully")
+          }
+    });
+</script>
+</html>
